@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import contactRouter from "./router/contact_route.js";
+import subscribeRouter from "./router/subscribe_route.js";
 import "dotenv/config";
 import connectDB from "./utils/db.js";
 import error_middleware from "./middleWares/error_middleware.js";
@@ -27,6 +28,7 @@ app.use(
 
 app.use(express.json());
 app.use("/api/form", contactRouter);
+app.use("/api", subscribeRouter);
 app.use(error_middleware);
 
 connectDB().then(() => {
